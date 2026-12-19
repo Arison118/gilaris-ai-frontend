@@ -1,0 +1,397 @@
+/* =========================================================
+   GILARIS AI — STYLE DE TEXTE IDENTIQUE À CLAUDE
+   claude-style.css  (à charger EN DERNIER, après futuriste.css)
+   ========================================================= */
+
+/* ---------- 01. POLICES ET COULEURS DE BASE ---------- */
+:root {
+  /* Interface + messages utilisateur : sans-serif propre */
+  --gilaris-font-sans: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Réponses de l'IA : serif comme Claude */
+  --cl-serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Georgia, serif;
+  --cl-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --cl-text: #f0eee6;
+  --cl-muted: #a8a69d;
+  --cl-line: rgba(255, 255, 255, .12);
+  --cl-code-bg: #1c1b1a;
+  --cl-inline-bg: rgba(255, 255, 255, .09);
+}
+
+body.light-theme {
+  --cl-text: #1f1e1d;
+  --cl-muted: #6b6a64;
+  --cl-line: rgba(0, 0, 0, .13);
+  --cl-code-bg: #f4f2ec;
+  --cl-inline-bg: rgba(0, 0, 0, .06);
+}
+
+/* Orbitron reste seulement sur le logo GILARIS AI */
+body .eyebrow,
+body .main-topline h1,
+body .hero-subtitle,
+body .history-heading h2,
+body .mini-brand strong,
+body .feature-card strong,
+body .lab-card strong {
+  font-family: var(--gilaris-font-sans) !important;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+body .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+body .hero-subtitle {
+  font-size: 15px;
+  color: var(--cl-muted);
+}
+
+/* ---------- 02. RÉPONSES DE L'IA : TEXTE SERIF FAÇON CLAUDE ---------- */
+body .message-row:not(.user) .message-content {
+  --gilaris-font-sans: var(--cl-serif);
+  font-family: var(--cl-serif) !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+  word-spacing: normal !important;
+  color: var(--cl-text) !important;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Plus d'épaississement artificiel */
+body .message-row:not(.user) .message-content p,
+body .message-row:not(.user) .message-content li,
+body .message-row:not(.user) .message-content strong,
+body .message-row:not(.user) .message-content em {
+  -webkit-text-stroke: 0 !important;
+  word-spacing: normal !important;
+  letter-spacing: 0 !important;
+}
+
+body .message-row:not(.user) .message-content p,
+body .message-row:not(.user) .message-content li {
+  line-height: 1.6 !important;
+  color: var(--cl-text);
+}
+
+body .message-row:not(.user) .message-content p {
+  margin: 0 0 1em !important;
+}
+
+body .message-row:not(.user) .message-content p:last-child {
+  margin-bottom: 0 !important;
+}
+
+body .message-row:not(.user) .message-content strong,
+body .message-row:not(.user) .message-content b {
+  font-weight: 600 !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+body .message-row:not(.user) .message-content em {
+  font-style: italic;
+}
+
+/* Mots colorés : supprimés, tout redevient du texte normal */
+body .message-row:not(.user) .message-content .ai-q,
+body .message-row:not(.user) .message-content strong[class*="ai-c"] {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: inherit !important;
+}
+
+body .message-row:not(.user) .message-content strong[class*="ai-c"] {
+  font-weight: 600 !important;
+}
+
+/* ---------- 03. TITRES : GRAS SERIF, SANS DÉGRADÉ NI BADGE ---------- */
+body .message-content .ai-heading {
+  display: block !important;
+  margin: 1.4em 0 .5em !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-image: none !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  color: var(--cl-text) !important;
+}
+
+body .message-content > .ai-heading:first-child {
+  margin-top: .2em !important;
+}
+
+body .message-content .ai-h1 { font-size: 1.45em !important; }
+body .message-content .ai-h2 { font-size: 1.3em !important; }
+body .message-content .ai-h3 { font-size: 1.18em !important; }
+body .message-content .ai-h4 { font-size: 1.05em !important; }
+
+body .message-content .ai-heading-text {
+  display: inline !important;
+  background: none !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  filter: none !important;
+  word-spacing: normal !important;
+}
+
+/* Numéro du titre : simple "1." dans le texte */
+body .message-content .ai-num {
+  display: inline !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin-right: .3em;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+body .message-content .ai-num::after {
+  content: ".";
+}
+
+/* Sous-titres mineurs */
+body .message-content .ai-minor {
+  margin: 1.1em 0 .4em !important;
+  color: var(--cl-text) !important;
+  font-size: 1.05em !important;
+  font-weight: 600 !important;
+}
+
+body .message-content .ai-minor::before {
+  content: none !important;
+}
+
+/* ---------- 04. LISTES, CITATIONS, LIGNES, LIENS ---------- */
+body .message-row:not(.user) .message-content ul,
+body .message-row:not(.user) .message-content ol {
+  margin: 0 0 1em !important;
+  padding-left: 1.5em !important;
+}
+
+body .message-row:not(.user) .message-content li {
+  margin: .25em 0 !important;
+  padding-left: .2em !important;
+}
+
+body .message-content ul > li::marker,
+body .message-content ol > li::marker,
+body .message-content ul ul > li::marker {
+  color: var(--cl-muted) !important;
+  font-weight: 400 !important;
+}
+
+body .message-content blockquote {
+  margin: 1em 0 !important;
+  padding: .1em 0 .1em 1em !important;
+  border: 0 !important;
+  border-left: 3px solid var(--cl-line) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--cl-muted);
+}
+
+body .message-content hr {
+  height: 0 !important;
+  margin: 1.5em 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--cl-line) !important;
+  background: none !important;
+}
+
+body .message-content a {
+  color: inherit !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  outline: none !important;
+}
+
+/* ---------- 05. TABLEAUX ---------- */
+body .message-content table {
+  border-collapse: collapse;
+  font-size: .94em;
+}
+
+body .message-content th,
+body .message-content td {
+  padding: .6em .9em !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--cl-line) !important;
+  background: none !important;
+  color: var(--cl-text) !important;
+}
+
+body .message-content th {
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ---------- 06. CODE EN LIGNE : `code` ---------- */
+body .message-content .token-inline-code,
+body .message-content :not(pre) > code,
+body .message-row:not(.user) .message-content code.token-inline-code[class*="ai-c"] {
+  padding: .12em .4em !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--cl-inline-bg) !important;
+  color: var(--cl-text) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-family: var(--cl-mono) !important;
+  font-size: .86em !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* ---------- 07. BLOCS DE CODE : FENÊTRE CLAUDE ---------- */
+body .code-block {
+  margin: 1em 0 !important;
+  border: 1px solid var(--cl-line) !important;
+  border-radius: 12px !important;
+  background: var(--cl-code-bg) !important;
+  box-shadow: none !important;
+}
+
+/* En-tête : nom du langage à gauche, icône copier à droite */
+body .message-row:not(.user) .message-content .code-header,
+body .code-header {
+  --gilaris-font-sans: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  padding: 10px 12px 2px 16px !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--cl-muted) !important;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  text-transform: lowercase;
+  letter-spacing: 0 !important;
+}
+
+body .copy-code-btn {
+  padding: 6px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: none !important;
+  color: var(--cl-muted) !important;
+  box-shadow: none !important;
+}
+
+body .copy-code-btn:hover {
+  background: var(--cl-inline-bg) !important;
+  color: var(--cl-text) !important;
+}
+
+/* Seule l'icône reste visible (le texte « Copier le code » est caché) */
+body .copy-code-btn span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+body .copy-code-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Code : monospace, 14px */
+body .message-content .code-scroll pre,
+body .message-content .code-scroll code {
+  font-family: var(--cl-mono) !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0 !important;
+  color: var(--cl-text) !important;
+}
+
+body .message-content .code-scroll pre {
+  padding: 8px 16px 16px !important;
+}
+
+/* Couleurs de syntaxe sobres (sans halo lumineux) */
+body .message-content .token-tag,
+body .message-content .token-attr,
+body .message-content .token-string,
+body .message-content .token-keyword,
+body .message-content .token-function,
+body .message-content .token-selector,
+body .message-content .token-property,
+body .message-content .token-value {
+  text-shadow: none !important;
+  font-weight: 400 !important;
+}
+
+body .message-content .token-tag { color: #8fd18f !important; }
+body .message-content .token-attr { color: #e6e1d6 !important; }
+body .message-content .token-string { color: #a6e66f !important; }
+body .message-content .token-keyword { color: #e39ac7 !important; }
+body .message-content .token-function { color: #9cc9ff !important; }
+body .message-content .token-comment { color: #7d7b73 !important; }
+
+body.light-theme .message-content .token-tag { color: #2a7d3a !important; }
+body.light-theme .message-content .token-attr { color: #3a3935 !important; }
+body.light-theme .message-content .token-string { color: #4a7a10 !important; }
+body.light-theme .message-content .token-keyword { color: #a32a79 !important; }
+body.light-theme .message-content .token-function { color: #1a62d6 !important; }
+
+/* ---------- 08. MESSAGE DE L'UTILISATEUR : SANS-SERIF ---------- */
+body .message-row.user .message-content {
+  font-family: var(--gilaris-font-sans) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+  color: var(--cl-text) !important;
+}
+
+body .message-row.user .message-content p {
+  margin: 0 0 .6em;
+  line-height: 1.5;
+  -webkit-text-stroke: 0;
+}
+
+/* ---------- 09. PANNEAU DE LA RÉPONSE : PLUS DISCRET ---------- */
+body .message-row:not(.user) .message-content {
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: rgba(8, 10, 18, .50) !important;
+  box-shadow: none !important;
+}
+
+body.light-theme .message-row:not(.user) .message-content {
+  background: rgba(255, 255, 255, .80) !important;
+}
+
+/* ---------- 10. ZONE DE SAISIE, DOCK, MENUS : MÊME POLICE ---------- */
+body .composer-shell textarea {
+  font-family: var(--gilaris-font-sans) !important;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cl-text);
+}
+
+body .composer-shell textarea::placeholder {
+  color: var(--cl-muted);
+}
+
+body .composer-disclaimer,
+body .composer-hint,
+body .message-meta {
+  color: var(--cl-muted);
+}

@@ -1,0 +1,601 @@
+/* =========================================================
+   GILARIS AI — IDENTITÉ : LOGOTYPE + ICÔNES ORBES
+   identite.css  (à charger EN DERNIER)
+   ========================================================= */
+
+/* ---------- 01. LOGOTYPE « GILARIS AI » ---------- */
+body .brand-title,
+body .hero-title {
+  display: inline-block;
+  font-family: Orbitron, "Exo 2", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* effet chrome froid : blanc -> cyan -> bleu */
+  background: linear-gradient(180deg, #ffffff 0%, #c9f6ff 36%, #27d9ff 70%, #4f7dff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: none !important;
+  filter:
+    drop-shadow(0 0 10px rgba(0, 240, 255, .55))
+    drop-shadow(0 2px 1px rgba(0, 0, 0, .55)) !important;
+}
+
+body .brand-title {
+  font-size: clamp(15px, 4.4vw, 26px);
+  letter-spacing: .09em;
+}
+
+body .hero-title {
+  font-size: clamp(30px, 9vw, 46px);
+  letter-spacing: .14em;
+  padding-left: .14em;
+  line-height: 1.1;
+}
+
+/* « AI » : plus petit, magenta néon, en exposant */
+body .brand-title .ai-tag,
+body .hero-title .ai-tag {
+  display: inline-block;
+  margin-left: .2em;
+  font-size: .55em;
+  letter-spacing: .12em;
+  vertical-align: super;
+  background: linear-gradient(135deg, #ff6af5, #8b5cff) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 8px rgba(255, 61, 242, .85));
+}
+
+body .mini-brand strong {
+  font-family: Orbitron, sans-serif !important;
+  font-size: 15px;
+  letter-spacing: .12em;
+  color: #bff4ff;
+  text-shadow: 0 0 12px rgba(0, 240, 255, .6);
+}
+
+/* ---------- 02. SLOGAN SOUS LE TITRE ---------- */
+body .hero-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-style: normal !important;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: none;
+  color: #bfe9ff;
+  text-shadow: 0 0 14px rgba(0, 240, 255, .55);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+body .hero-subtitle.is-fading {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+body .hero-subtitle::before,
+body .hero-subtitle::after {
+  content: "";
+  flex: 0 0 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00f0ff);
+}
+
+body .hero-subtitle::after {
+  transform: scaleX(-1);
+}
+
+/* ---------- 03. ICÔNES : ORBES CIRCULAIRES, SANS CADRE ---------- */
+body .icon-button,
+body .tool-button,
+body .dock-button,
+body .send-button,
+body .feature-icon,
+body .section-symbol {
+  border: 0 !important;
+  border-radius: 50% !important;
+  /* sphère de verre : reflet en haut à gauche + lueur au centre */
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .30), transparent 36%),
+    radial-gradient(circle at 50% 62%, rgba(0, 240, 255, .26), rgba(4, 10, 30, .88) 74%) !important;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .30), transparent 36%),
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, currentColor 34%, transparent), rgba(4, 10, 30, .88) 74%) !important;
+  box-shadow:
+    0 0 18px rgba(0, 240, 255, .30),
+    inset 0 -7px 12px rgba(0, 0, 0, .40),
+    inset 0 2px 3px rgba(255, 255, 255, .28) !important;
+  box-shadow:
+    0 0 18px color-mix(in srgb, currentColor 45%, transparent),
+    inset 0 -7px 12px rgba(0, 0, 0, .40),
+    inset 0 2px 3px rgba(255, 255, 255, .28) !important;
+}
+
+/* Le bouton d'envoi garde son dégradé lumineux */
+body .send-button {
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .55), transparent 40%),
+    linear-gradient(135deg, #00f0ff, #8b5cff 70%, #ff3df2) !important;
+  box-shadow:
+    0 0 24px rgba(0, 240, 255, .6),
+    inset 0 -6px 10px rgba(0, 0, 60, .35) !important;
+}
+
+body .icon-button:hover,
+body .tool-button:hover,
+body .dock-button:hover,
+body .feature-card:hover .feature-icon {
+  transform: scale(1.07);
+}
+
+/* Icônes dans la sidebar : orbe derrière chaque symbole */
+body .nav-item > svg:first-child,
+body .new-chat-button > svg:first-child,
+body .demo-icon svg {
+  flex: 0 0 auto;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 9px;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .28), transparent 36%),
+    radial-gradient(circle at 50% 62%, rgba(0, 240, 255, .24), rgba(4, 10, 30, .85) 74%);
+  box-shadow:
+    0 0 14px rgba(0, 240, 255, .28),
+    inset 0 -5px 9px rgba(0, 0, 0, .38),
+    inset 0 2px 3px rgba(255, 255, 255, .25);
+}
+
+/* Le « chevron » ne doit pas devenir une orbe */
+body .new-chat-button .chevron {
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Hexagone noir de l'état du backend : devient une orbe cyan */
+body .demo-icon {
+  display: grid;
+  place-items: center;
+  color: #00f0ff;
+}
+
+body .demo-icon svg {
+  fill: none !important;
+  stroke: #00f0ff !important;
+  stroke-width: 1.8;
+}
+
+/* ---------- 04. LOGO PHOTO ---------- */
+body .brand-mark,
+body .mini-logo {
+  border-radius: 50% !important;
+}
+
+/* ---------- 05. MODE CLAIR ---------- */
+body.light-theme .brand-title,
+body.light-theme .hero-title {
+  background: linear-gradient(180deg, #0a2a6b 0%, #0b6fd6 55%, #12b6e6 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6)) !important;
+}
+
+body.light-theme .hero-subtitle {
+  color: #28406e;
+  text-shadow: none;
+}
+
+/* =========================================================
+   ACTIONS + MODIFICATION D'UN MESSAGE UTILISATEUR
+   ========================================================= */
+
+/* La bulle est maintenant dans une pile : bulle + actions dessous */
+body .message-row.user .user-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(88%, 740px);
+  gap: 8px;
+}
+
+body .message-row.user .user-stack > .message-content {
+  max-width: 100% !important;
+}
+
+/* Icônes copier / crayon : orbes sans cadre */
+body .user-actions {
+  display: flex;
+  gap: 10px;
+  animation: gPopIn .18s ease-out;
+}
+
+@keyframes gPopIn {
+  from { opacity: 0; transform: translateY(-4px) scale(.96); }
+}
+
+body .user-action {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #00f0ff;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .30), transparent 36%),
+    radial-gradient(circle at 50% 62%, rgba(0, 240, 255, .26), rgba(4, 10, 30, .88) 74%);
+  box-shadow:
+    0 0 16px rgba(0, 240, 255, .35),
+    inset 0 -6px 10px rgba(0, 0, 0, .40),
+    inset 0 2px 3px rgba(255, 255, 255, .28);
+}
+
+body .user-action[data-user-action="edit"] {
+  color: #ff6af5;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .30), transparent 36%),
+    radial-gradient(circle at 50% 62%, rgba(255, 61, 242, .28), rgba(4, 10, 30, .88) 74%);
+  box-shadow:
+    0 0 16px rgba(255, 61, 242, .38),
+    inset 0 -6px 10px rgba(0, 0, 0, .40),
+    inset 0 2px 3px rgba(255, 255, 255, .28);
+}
+
+body .user-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ---------- Mode modification : tout se passe dans la bulle ---------- */
+body .message-row.user .user-stack.is-editing {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+body .message-row.user .user-stack.is-editing > .message-content {
+  width: 100% !important;
+  padding: 12px 14px !important;
+  border-color: rgba(0, 240, 255, .65) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 240, 255, .45),
+    0 0 28px rgba(0, 240, 255, .28) !important;
+}
+
+body .message-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+body .message-edit-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 260px;
+  resize: none;
+  padding: 2px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--cl-text, #f0eee6);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body .message-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+/* Boutons Annuler / Envoyer : orbe + texte, sans cadre */
+body .edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #e6f7ff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body .edit-orb {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+body .edit-cancel .edit-orb {
+  color: #ff8ae8;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .30), transparent 36%),
+    radial-gradient(circle at 50% 62%, rgba(255, 61, 242, .30), rgba(4, 10, 30, .88) 74%);
+  box-shadow:
+    0 0 16px rgba(255, 61, 242, .40),
+    inset 0 -6px 10px rgba(0, 0, 0, .40),
+    inset 0 2px 3px rgba(255, 255, 255, .28);
+}
+
+body .edit-send .edit-orb {
+  color: #02101c;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .55), transparent 40%),
+    linear-gradient(135deg, #00f0ff, #8b5cff 70%, #ff3df2);
+  box-shadow:
+    0 0 22px rgba(0, 240, 255, .6),
+    inset 0 -6px 10px rgba(0, 0, 60, .35);
+}
+
+body .edit-btn:active .edit-orb {
+  transform: scale(.92);
+}
+
+body.light-theme .edit-btn {
+  color: #1f1e1d;
+}
+
+/* =========================================================
+   CODE MULTICOLORE (FAÇON ACODE) + SOUS-TITRES + BALISES
+   ========================================================= */
+
+/* ---------- 1. POLICE MONOSPACE ---------- */
+body .message-content .code-scroll pre,
+body .message-content .code-scroll code,
+body .message-content .code-scroll code * {
+  font-family: "JetBrains Mono", "Fira Code", "Roboto Mono",
+    "Source Code Pro", ui-monospace, "DejaVu Sans Mono",
+    Menlo, Consolas, monospace !important;
+  font-size: 13.5px !important;
+  font-variant-ligatures: none;
+  letter-spacing: 0 !important;
+  tab-size: 2;
+}
+
+/* ---------- 2. COULEURS DU CODE (sombre) ---------- */
+body .message-content .code-scroll .token-punctuation { color: #8b93a7 !important; }
+body .message-content .code-scroll .token-attr        { color: #f4d06f !important; }
+body .message-content .code-scroll .token-string      { color: #b4f06c !important; }
+body .message-content .code-scroll .token-comment     { color: #6b7390 !important; font-style: italic; }
+body .message-content .code-scroll .token-keyword     { color: #ff6ac1 !important; }
+body .message-content .code-scroll .token-function    { color: #7aa2ff !important; }
+body .message-content .code-scroll .token-number      { color: #ffb454 !important; }
+body .message-content .code-scroll .token-boolean     { color: #ff9770 !important; }
+body .message-content .code-scroll .token-operator    { color: #4fd8ff !important; }
+body .message-content .code-scroll .token-selector    { color: #ff6ac1 !important; }
+body .message-content .code-scroll .token-property    { color: #4fd8ff !important; }
+body .message-content .code-scroll .token-value       { color: #ffb454 !important; }
+
+/* Balises HTML : une couleur par catégorie */
+body .message-content .code-scroll .token-tag.tg-doc   { color: #ff5fa2 !important; } /* html head body */
+body .message-content .code-scroll .token-tag.tg-meta  { color: #ff9770 !important; } /* meta title link script */
+body .message-content .code-scroll .token-tag.tg-block { color: #4fd8ff !important; } /* header nav section div */
+body .message-content .code-scroll .token-tag.tg-head  { color: #b794ff !important; } /* h1 à h6 */
+body .message-content .code-scroll .token-tag.tg-ui    { color: #5eead4 !important; } /* a button img input */
+body .message-content .code-scroll .token-tag.tg-text  { color: #7aa2ff !important; } /* ul li p span */
+body .message-content .code-scroll .token-tag.tg-other { color: #ff8ad8 !important; }
+
+/* Mode clair : versions plus foncées */
+body.light-theme .message-content .code-scroll .token-punctuation { color: #6b7390 !important; }
+body.light-theme .message-content .code-scroll .token-attr        { color: #9a6b00 !important; }
+body.light-theme .message-content .code-scroll .token-string      { color: #3f7d0a !important; }
+body.light-theme .message-content .code-scroll .token-comment     { color: #8a8f9f !important; }
+body.light-theme .message-content .code-scroll .token-keyword,
+body.light-theme .message-content .code-scroll .token-selector    { color: #c2187f !important; }
+body.light-theme .message-content .code-scroll .token-function    { color: #1a50d6 !important; }
+body.light-theme .message-content .code-scroll .token-number,
+body.light-theme .message-content .code-scroll .token-value       { color: #b36b00 !important; }
+body.light-theme .message-content .code-scroll .token-boolean     { color: #c2410c !important; }
+body.light-theme .message-content .code-scroll .token-operator,
+body.light-theme .message-content .code-scroll .token-property    { color: #0b7fa6 !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-doc   { color: #c2185b !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-meta  { color: #c2410c !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-block { color: #0b7fa6 !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-head  { color: #6a3fd1 !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-ui    { color: #0f766e !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-text  { color: #1a50d6 !important; }
+body.light-theme .message-content .code-scroll .token-tag.tg-other { color: #a21caf !important; }
+
+/* ---------- 3. SOUS-TITRES MILOKO FUTURISTE ---------- */
+body .message-content .ai-heading.ai-h1,
+body .message-content .ai-heading.ai-h2 {
+  padding-bottom: .3em !important;
+  border-style: solid !important;
+  border-width: 0 0 1px 0 !important;
+  border-image: linear-gradient(90deg, rgba(0, 240, 255, .65), rgba(183, 148, 255, .35), transparent) 1 !important;
+}
+
+body .message-content .ai-heading.ai-h1 .ai-heading-text,
+body .message-content .ai-heading.ai-h2 .ai-heading-text {
+  background: linear-gradient(90deg, #4fd8ff, #b794ff 55%, #ff6ac1) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+body .message-content .ai-heading.ai-h3 {
+  color: #4fd8ff !important;
+  text-shadow: 0 0 14px rgba(79, 216, 255, .45);
+}
+
+body .message-content .ai-heading.ai-h4 {
+  color: #b794ff !important;
+  text-shadow: 0 0 12px rgba(183, 148, 255, .4);
+}
+
+body .message-content .ai-minor.ai-minor {
+  color: #ff8ad8 !important;
+  text-shadow: 0 0 12px rgba(255, 138, 216, .4);
+}
+
+body .message-content .ai-num {
+  color: #ff6ac1 !important;
+  -webkit-text-fill-color: #ff6ac1 !important;
+  text-shadow: 0 0 10px rgba(255, 106, 193, .6);
+}
+
+body.light-theme .message-content .ai-heading.ai-h3 { color: #0b7fa6 !important; text-shadow: none; }
+body.light-theme .message-content .ai-heading.ai-h4 { color: #6a3fd1 !important; text-shadow: none; }
+body.light-theme .message-content .ai-minor.ai-minor { color: #c2187f !important; text-shadow: none; }
+
+/* ---------- 4. BALISES / CODE EN LIGNE : LOKO NÉON ---------- */
+body .message-row:not(.user) .message-content code.token-inline-code.ai-c0 { --c: #4fd8ff; }
+body .message-row:not(.user) .message-content code.token-inline-code.ai-c1 { --c: #ff6ac1; }
+body .message-row:not(.user) .message-content code.token-inline-code.ai-c2 { --c: #b4f06c; }
+body .message-row:not(.user) .message-content code.token-inline-code.ai-c3 { --c: #ffb454; }
+body .message-row:not(.user) .message-content code.token-inline-code.ai-c4 { --c: #b794ff; }
+body .message-row:not(.user) .message-content code.token-inline-code.ai-c5 { --c: #ff9770; }
+
+body .message-row:not(.user) .message-content code.token-inline-code[class*="ai-c"] {
+  color: var(--c) !important;
+  -webkit-text-fill-color: var(--c) !important;
+  background: rgba(255, 255, 255, .09) !important;
+  background: color-mix(in srgb, var(--c) 14%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent);
+}
+
+/* Mode clair */
+body.light-theme .message-row:not(.user) .message-content code.token-inline-code.ai-c0 { --c: #0b7fa6; }
+body.light-theme .message-row:not(.user) .message-content code.token-inline-code.ai-c1 { --c: #c2187f; }
+body.light-theme .message-row:not(.user) .message-content code.token-inline-code.ai-c2 { --c: #3f7d0a; }
+body.light-theme .message-row:not(.user) .message-content code.token-inline-code.ai-c3 { --c: #b36b00; }
+body.light-theme .message-row:not(.user) .message-content code.token-inline-code.ai-c4 { --c: #6a3fd1; }
+body.light-theme .message-row:not(.user) .message-content code.token-inline-code.ai-c5 { --c: #c2410c; }
+
+/* =========================================================
+   CLAVIER OUVERT + CURSEUR DE FRAPPE
+   ========================================================= */
+
+/* Rehefa misokatra ny clavier : afenina ny dock sy ny zavatra tsy ilaina */
+body.keyboard-open .bottom-dock,
+body.keyboard-open .mobile-brand-footer,
+body.keyboard-open .composer-disclaimer,
+body.keyboard-open .main-topline {
+  display: none !important;
+}
+
+body.keyboard-open .app-shell {
+  padding-bottom: 0 !important;
+}
+
+/* Ny barre d'écriture dia mipetraka ambony ny clavier */
+body.keyboard-open .composer-area {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  padding-bottom: 6px;
+  transform: translateY(calc(var(--kb, 0px) * -1));
+}
+
+/* Curseur néon amin'ny faran'ny soratra miseho */
+.type-caret {
+  display: inline-block;
+  width: .5em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -.18em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #4fd8ff, #ff6ac1);
+  box-shadow: 0 0 10px rgba(79, 216, 255, .8);
+  animation: gCaret 1s steps(2, start) infinite;
+}
+
+@keyframes gCaret {
+  to { visibility: hidden; }
+}
+
+/* =========================================================
+   SIDEBAR COMPACTE : miseho foana ny historique
+   ========================================================= */
+
+body .sidebar {
+  gap: 12px;
+}
+
+body .sidebar .new-chat-button {
+  min-height: 62px;
+}
+
+body .sidebar .nav-item {
+  min-height: 54px;
+  padding: 8px 14px;
+}
+
+/* Orbes kely kokoa ao anaty menu */
+body .sidebar .nav-item > svg:first-child,
+body .sidebar .new-chat-button > svg:first-child {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 8px;
+}
+
+body .sidebar .new-chat-button .chevron {
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0;
+}
+
+/* Historique : haavo farany ambany foana, mameno ny toerana sisa */
+body .sidebar .history-list {
+  flex: 1 1 190px;
+  min-height: 190px;
+  max-height: none;
+}
+
+body .sidebar .history-item {
+  padding: 9px 10px;
+}
+
+body .sidebar .history-heading {
+  margin-top: 0;
+}
+
+body .sidebar .sidebar-spacer {
+  display: none;
+}
+
+/* Karatra "Le futur, en conversation" */
+body .sidebar .demo-card {
+  padding: 10px 12px;
+}
+
+body .sidebar .demo-card .demo-icon svg {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 7px;
+}
+
+/* Efijery fohy : afenina ny zavatra tsy ilaina mba hijanona ny historique */
+@media (max-height: 760px) {
+  body .sidebar .sidebar-footer {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) {
+  body .sidebar .demo-card {
+    display: none;
+  }
+}

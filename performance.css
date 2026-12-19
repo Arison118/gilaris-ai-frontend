@@ -1,0 +1,122 @@
+/* =========================================================
+   GILARIS AI — PERFORMANCE (scroll mora)
+   performance.css  (à charger EN DERNIER, après identite.css)
+   ========================================================= */
+
+/* ---------- 1. SARY ROBOT : couche fixe composée par le GPU ---------- */
+/* Tsy mamerina mamolavola isaky ny scroll intsony */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, .05) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(0, 240, 255, .14), transparent 55%),
+    linear-gradient(180deg, rgba(2, 6, 22, .62), rgba(3, 8, 28, .80) 55%, rgba(6, 4, 26, .90)),
+    url("assets/gilaris-robot.webp");
+  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%, cover;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-position: center;
+  transform: translateZ(0);
+}
+
+/* Ny faritry ny chat dia tsy mitondra sary intsony (efa ao ambadika) */
+body #chatScroll,
+body .chat-scroll {
+  background: rgba(2, 6, 22, .30) !important;
+  border: 1px solid rgba(0, 240, 255, .14);
+  border-radius: 22px;
+}
+
+body.light-theme::before {
+  background-image: linear-gradient(180deg, #f6f9ff, #e8f0ff);
+  background-size: 100% 100%;
+}
+
+body.light-theme #chatScroll,
+body.light-theme .chat-scroll {
+  background: rgba(255, 255, 255, .35) !important;
+  border-color: rgba(10, 126, 164, .2);
+}
+
+/* ---------- 2. TSY FLOU INTSONY AMIN'NY ZAVATRA MIHETSIKA ---------- */
+body .topbar,
+body .bottom-dock,
+body .sidebar,
+body .composer-shell,
+body .feature-card,
+body .lab-card,
+body .lab-note,
+body .upload-zone,
+body .status-pill,
+body .history-item,
+body .message-row:not(.user) .message-content {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Solo ny flou : fond somary matevina kokoa */
+body .topbar { background: rgba(4, 10, 32, .94); }
+body .bottom-dock { background: rgba(3, 7, 24, .97); }
+
+body .message-row:not(.user) .message-content {
+  background: rgba(8, 10, 20, .62) !important;
+}
+
+body.light-theme .topbar { background: rgba(242, 247, 255, .96); }
+body.light-theme .bottom-dock { background: rgba(242, 247, 255, .97); }
+
+body.light-theme .message-row:not(.user) .message-content {
+  background: rgba(255, 255, 255, .88) !important;
+}
+
+/* ---------- 3. ANIMATION TSY MITSAHATRA IZAY MAMERINA MAMOLAVOLA ---------- */
+body .brand-title,
+body .hero-title,
+body .brand-mark,
+body .mini-logo,
+body .topbar::after,
+body .send-button,
+body .demo-indicator,
+body .status-dot {
+  animation: none !important;
+}
+
+body .feature-card::after,
+body .lab-card::after {
+  display: none;
+}
+
+body .hero-orb::before {
+  filter: none !important;
+}
+
+/* Ombre tokana fotsiny ho an'ny anarana ambony */
+body .brand-title {
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, .45)) !important;
+}
+
+/* ---------- 4. CONVERSATION LAVA : tsy mamolavola ny hafatra tsy hita ---------- */
+/* Raha mihozongozona ny pejy rehefa miakatra, esory ity bloc ity */
+body .message-row:not(:nth-last-child(-n+3)) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
+/* ---------- 5. FAMPIANARANA / FIANTRAIKA ---------- */
+html {
+  scroll-behavior: auto !important;
+  touch-action: manipulation;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body .topbar,
+body .bottom-dock {
+  will-change: transform;
+}

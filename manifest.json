@@ -1,0 +1,26 @@
+{
+  "name": "GILARIS AI — NEXUS",
+  "short_name": "GILARIS AI",
+  "description": "Assistant intelligent créé par ARISONTECH",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020615",
+  "theme_color": "#030817",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/Arison.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/Arison.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
