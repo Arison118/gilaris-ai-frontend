@@ -9,8 +9,22 @@
 
   var nativeFetch = window.fetch.bind(window);
 
+    // Litera sy isa sy marika ASCII fotsiny no azo ampiasaina (header HTTP)
+  function validKey(v) {
+    return /^[\x21-\x7E]+$/.test(String(v || ""));
+  }
+
   function readKey() {
-    try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; }
+    var v = "";
+
+    try { v = localStorage.getItem(STORE) || ""; } catch (e) {}
+
+    if (v && !validKey(v)) {
+      try { localStorage.removeItem(STORE); } catch (e) {}
+      return "";
+    }
+
+    return v;
   }
 
   function saveKey(value) {
@@ -103,10 +117,13 @@
 
           if (b.getAttribute("data-a") === "no") {
             done("");
-          } else if (input.value.trim()) {
-            done(input.value.trim());
-          } else {
+          } else if (!input.value.trim()) {
             err.textContent = "Soraty ny code.";
+          } else if (!validKey(input.value.trim())) {
+            err.textContent =
+              "Litera sy isa fotsiny (tsy misy accent na marika manokana).";
+          } else {
+            done(input.value.trim());
           }
         });
 
