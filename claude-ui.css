@@ -1,0 +1,696 @@
+/* =========================================================
+   GILARIS AI — MISE EN PAGE FAÇON CLAUDE
+   claude-ui.css  (à charger TOUT À LA FIN, après lecture.css)
+   Couleurs et identité GILARIS conservées. Police : Source Serif 4.
+   ========================================================= */
+
+/* ---------- 01. POLICE : SERIF PARTOUT (sauf code et logo) ---------- */
+:root {
+  --cl-serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Georgia, serif;
+  --cl-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --gilaris-font-sans: var(--cl-serif);
+  --g-display: var(--cl-serif);
+  --cl-col: 768px;
+  --cl-side: 284px;
+  --cl-bar: 56px;
+  --cl-line: rgba(255, 255, 255, .09);
+  --cl-hover: rgba(255, 255, 255, .06);
+  --cl-user: rgba(139, 92, 255, .20);
+}
+
+body.light-theme {
+  --cl-line: rgba(0, 0, 0, .10);
+  --cl-hover: rgba(0, 0, 0, .05);
+  --cl-user: rgba(139, 92, 255, .12);
+}
+
+body,
+body button,
+body input,
+body textarea,
+body select,
+body .suggest-chip,
+body .gset,
+body .gacc,
+body .gset *,
+body .history-edit {
+  font-family: var(--cl-serif) !important;
+}
+
+/* Code : toujours monospace */
+body pre,
+body code,
+body .code-block,
+body .code-block *,
+body .token-inline-code {
+  font-family: var(--cl-mono) !important;
+}
+
+/* Le code garde sa police, mais l'en-tête du bloc redevient serif */
+body .code-header,
+body .code-header * {
+  font-family: var(--cl-serif) !important;
+}
+
+/* Seul le logo garde Orbitron */
+body .brand-title,
+body .hero-title {
+  font-family: Orbitron, var(--cl-serif) !important;
+}
+
+body {
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 02. FOND CALME (sans l'image robot de 2,7 Mo) ---------- */
+body::before {
+  background-image:
+    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(139, 92, 255, .16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(0, 240, 255, .10), transparent 60%) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ---------- 03. COQUE : PLUS DE PANNEAUX, PLEINE PAGE ---------- */
+body .app-shell {
+  min-height: 100dvh;
+  padding-bottom: 0;
+}
+
+body .bottom-dock,
+body .mobile-brand-footer,
+body .main-topline .eyebrow,
+body .main-topline .status-pill,
+body .composer-hint,
+body .message-avatar,
+body .message-meta,
+body .demo-card,
+body .sidebar-footer {
+  display: none !important;
+}
+
+/* ---------- 04. BARRE DU HAUT : FINE ET DISCRÈTE ---------- */
+body .topbar {
+  height: var(--cl-bar);
+  padding: 0 12px;
+  gap: 8px;
+  background: rgba(3, 8, 23, .82) !important;
+  border-bottom: 1px solid var(--cl-line);
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+body .topbar::after {
+  display: none;
+}
+
+body .topbar .icon-button,
+body .sidebar-head .icon-button {
+  width: 40px;
+  height: 40px;
+}
+
+body .topbar .icon-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+body .brand-head {
+  margin-right: auto;
+}
+
+body .brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(0, 240, 255, .35);
+}
+
+body .brand-title {
+  font-size: 17px;
+  letter-spacing: .08em;
+}
+
+/* ---------- 05. DISPOSITION : MENU À GAUCHE, COLONNE AU CENTRE ---------- */
+body .workspace {
+  display: grid;
+  grid-template-columns: var(--cl-side) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  align-items: start;
+}
+
+body .sidebar {
+  position: sticky;
+  top: var(--cl-bar);
+  height: calc(100dvh - var(--cl-bar));
+  min-height: 0;
+  overflow-y: auto;
+  gap: 4px;
+  padding: 12px 10px 16px;
+  border: 0 !important;
+  border-right: 1px solid var(--cl-line) !important;
+  border-radius: 0 !important;
+  background: rgba(2, 6, 21, .72) !important;
+  box-shadow: none !important;
+}
+
+body .main-panel {
+  min-height: calc(100dvh - var(--cl-bar));
+}
+
+body .main-topline {
+  justify-content: center;
+  padding: 10px 16px 0;
+}
+
+body .main-topline h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* ---------- 06. MENU LATÉRAL : LISTE SIMPLE ---------- */
+body .sidebar-head {
+  padding: 4px 6px 8px;
+}
+
+body .mini-brand strong {
+  font-size: 16px;
+  letter-spacing: .04em;
+}
+
+body .mini-brand small {
+  display: none;
+}
+
+body .new-chat-button,
+body .nav-item,
+body .history-item {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit;
+  font-size: 16px;
+  transform: none !important;
+}
+
+body .new-chat-button {
+  margin-bottom: 4px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, .16), rgba(139, 92, 255, .20)) !important;
+}
+
+body .new-chat-button .chevron,
+body .nav-arrow {
+  display: none;
+}
+
+body .sidebar .nav-item,
+body .sidebar .new-chat-button {
+  min-height: 48px;
+  gap: 12px;
+  padding: 6px 10px;
+}
+
+body .sidebar .nav-item > svg:first-child,
+body .sidebar .new-chat-button > svg:first-child {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 7px;
+}
+
+body .sidebar .main-nav {
+  gap: 2px;
+}
+
+body .sidebar .history-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-content: flex-start;
+}
+
+body .sidebar .history-item {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 4px 6px 4px 12px;
+}
+
+body .nav-item:hover,
+body .history-item:hover {
+  background: var(--cl-hover) !important;
+}
+
+body .nav-item.active {
+  background: var(--cl-hover) !important;
+}
+
+body .nav-item.active::before {
+  display: none;
+}
+
+body .history-heading {
+  padding: 14px 12px 4px;
+}
+
+body .history-heading h2 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+body .history-title {
+  font-size: 15px;
+}
+
+body .history-gem {
+  display: none;
+}
+
+body .history-delete {
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+body .history-item:hover .history-delete,
+body .history-item:focus-within .history-delete {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  body .history-delete {
+    opacity: .7;
+  }
+}
+
+/* ---------- 07. ZONE DE CHAT : COLONNE CENTRALE ---------- */
+body #chatScroll,
+body .chat-scroll {
+  padding: 8px max(16px, calc((100% - var(--cl-col)) / 2)) 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+body .messages {
+  gap: 28px;
+  padding: 12px 0 24px;
+}
+
+/* ---------- 08. ACCUEIL : SALUTATION CALME ---------- */
+body .welcome {
+  padding: 8vh 0 12px;
+}
+
+body .hero-orb {
+  width: 92px;
+  height: 92px;
+  margin: 0 0 14px;
+  animation: none !important;
+}
+
+body .hero-orb::before,
+body .orb-ring,
+body .orb-core {
+  display: none !important;
+}
+
+body .hero-robot-image {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+body .hero-title {
+  font-size: clamp(26px, 6vw, 36px);
+}
+
+body .hero-subtitle {
+  margin: 10px 0 0;
+  font-size: clamp(22px, 5.4vw, 30px) !important;
+  font-weight: 400;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text) !important;
+  text-shadow: none !important;
+}
+
+body .hero-description {
+  max-width: 34em;
+  margin: 10px 0 18px;
+  font-size: 16px;
+  color: var(--muted) !important;
+  text-shadow: none !important;
+}
+
+body .feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+body .feature-card {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+  width: auto;
+  min-height: 0;
+  padding: 7px 14px 7px 8px;
+  border: 1px solid var(--cl-line) !important;
+  border-radius: 999px !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+
+body .feature-card:hover {
+  background: var(--cl-hover) !important;
+  transform: none !important;
+}
+
+body .feature-card::after,
+body .feature-card small {
+  display: none !important;
+}
+
+body .feature-card .feature-icon {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+}
+
+body .feature-card .feature-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+body .feature-card strong {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- 09. MESSAGES ---------- */
+body .message-row {
+  gap: 0;
+}
+
+/* Réponse de l'IA : texte libre, sans cadre */
+body .message-row:not(.user) .message-content {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: var(--g-msg-size, 17px) !important;
+  line-height: 1.65 !important;
+}
+
+/* Message de l'utilisateur : bulle simple à droite */
+body .message-row.user .message-content,
+body .message-row.user .user-stack > .message-content {
+  max-width: min(85%, 560px) !important;
+  padding: 10px 16px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: var(--cl-user) !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+  font-size: var(--g-msg-size, 17px) !important;
+  line-height: 1.55 !important;
+}
+
+body.light-theme .message-row.user .message-content {
+  color: #1f1e1d !important;
+}
+
+/* Actions : icônes discrètes sous la réponse */
+body .message-actions {
+  gap: 2px;
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+body .message-action {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px;
+  border: 0 !important;
+  border-radius: 8px;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--muted);
+}
+
+body .message-action:hover {
+  background: var(--cl-hover) !important;
+  color: var(--text);
+}
+
+body .message-action.is-active {
+  color: var(--cyan);
+}
+
+body .message-action svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Bloc de code : sobre */
+body .code-block {
+  border: 1px solid var(--cl-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Indicateur de génération */
+body .typing-indicator {
+  border: 0 !important;
+  background: none !important;
+  padding-left: 0;
+}
+
+body .typing-avatar {
+  width: 26px;
+  height: 26px;
+}
+
+/* Bouton « Arrêter » discret */
+body .stop-button {
+  border-radius: 999px;
+}
+
+/* ---------- 10. ZONE DE SAISIE : GRANDE CARTE ARRONDIE ---------- */
+body .composer-area {
+  max-width: calc(var(--cl-col) + 32px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 6px 16px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, var(--bg) 24%);
+}
+
+body .composer-shell {
+  padding: 10px 12px 8px;
+  border: 1px solid var(--cl-line) !important;
+  border-radius: 24px !important;
+  background: rgba(8, 18, 44, .92) !important;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, .28) !important;
+  animation: none !important;
+}
+
+body.light-theme .composer-shell {
+  background: rgba(255, 255, 255, .96) !important;
+}
+
+body .composer-shell:focus-within {
+  border-color: rgba(0, 240, 255, .45) !important;
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, .10), 0 2px 24px rgba(0, 0, 0, .28) !important;
+}
+
+body .composer-shell textarea {
+  min-height: 46px;
+  max-height: 220px;
+  padding: 8px 6px;
+  font-size: 17px !important;
+  line-height: 1.5;
+}
+
+body .composer-toolbar {
+  justify-content: space-between;
+}
+
+body .composer-toolbar .tool-button {
+  width: 38px;
+  height: 38px;
+}
+
+body .send-button {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+  animation: none !important;
+  box-shadow: 0 0 14px rgba(0, 240, 255, .35) !important;
+}
+
+body .composer-disclaimer {
+  margin: 8px 0 0;
+  font-size: 12.5px !important;
+  letter-spacing: 0 !important;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- 11. VUES VISION IA / OUTILS : PLUS CALMES ---------- */
+body .secondary-view {
+  width: 100%;
+  max-width: var(--cl-col);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+body .lab-card,
+body .lab-note,
+body .upload-zone {
+  border: 1px solid var(--cl-line) !important;
+  border-radius: 14px !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+body .lab-card::after {
+  display: none;
+}
+
+/* ---------- 12. MOBILE : MENU EN TIROIR ---------- */
+@media (max-width: 760px) {
+  body .workspace {
+    display: block;
+    padding: 0;
+  }
+
+  body .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    width: min(86vw, 330px);
+    height: auto;
+    padding: calc(12px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));
+    background: #040a1c !important;
+    border-right: 1px solid var(--cl-line) !important;
+  }
+
+  body.light-theme .sidebar {
+    background: #f4f7ff !important;
+  }
+
+  body #chatScroll,
+  body .chat-scroll {
+    padding: 4px 16px 16px !important;
+  }
+
+  body .welcome {
+    padding-top: 5vh;
+  }
+
+  body .composer-area {
+    padding: 4px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 761px) {
+  body #openSidebar {
+    display: none;
+  }
+}
+
+/* ---------- 13. THÈME CLAIR ---------- */
+body.light-theme .topbar {
+  background: rgba(244, 248, 255, .88) !important;
+}
+
+body.light-theme .sidebar {
+  background: rgba(244, 248, 255, .85) !important;
+}
+
+/* ---------- 14. TITRES DANS LES RÉPONSES : TEXTE SIMPLE ---------- */
+body .message-content .ai-heading.ai-h1 .ai-heading-text,
+body .message-content .ai-heading.ai-h2 .ai-heading-text,
+body .message-content .ai-heading.ai-h3 .ai-heading-text,
+body .message-content .ai-heading.ai-h4 .ai-heading-text,
+body .message-content .ai-heading .ai-heading-text,
+body .message-content .ai-heading {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+body .message-content .ai-heading {
+  border-bottom: 0 !important;
+}
+
+body .message-content .ai-heading::after {
+  display: none !important;
+}
+
+/* ---------- 15. DESKTOP : LE LOGO N'APPARAÎT QU'UNE FOIS ---------- */
+@media (min-width: 761px) {
+  body .topbar .brand-head {
+    visibility: hidden;
+  }
+}
+
+body .message-content .ai-heading.ai-h1,
+body .message-content .ai-heading.ai-h2 {
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  border-image: none !important;
+}
+
+body .message-content .ai-heading.ai-h3,
+body .message-content .ai-heading.ai-h4 {
+  color: var(--text) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- 16. APERÇU (ARTIFACT) : PANNEAU À DROITE SUR GRAND ÉCRAN ---------- */
+@media (min-width: 1000px) {
+  body .gpreview {
+    inset: var(--cl-bar) 0 0 auto !important;
+    width: min(560px, 46vw);
+    border-left: 1px solid var(--cl-line);
+  }
+
+  body.preview-open {
+    overflow: auto !important;
+  }
+
+  body.preview-open .main-panel {
+    margin-right: min(560px, 46vw);
+  }
+}
+
+/* ---------- 17. RÉFLEXION / STATUT PENDANT LA RÉPONSE ---------- */
+body .message-row.is-streaming .live-answer {
+  min-height: 1.6em;
+}
