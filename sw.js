@@ -1,16 +1,24 @@
 /* GILARIS AI — service worker : réseau d'abord, cache en secours */
-var CACHE = "gilaris-ai-v5";
+var CACHE = "gilaris-ai-v19";
 
 var CORE = [
   "./",
   "index.html",
   "style.css",
   "futuriste.css",
+  "claude-ui.css",
+  "claude-features.js",
   "claude-style.css",
   "identite.css",
   "performance.css",
   "lecture.css",
+  "diagnostic.js",
+  "diagnostic-expert.js",
+  "gilaris-auth.js",
+  "gilaris-cloud.js",
+  "gilaris-status.js",
   "script.js",
+  "acces.js",
   "slogans.js",
   "regenerer.js",
   "bas.js",
@@ -20,6 +28,7 @@ var CORE = [
   "parametres.js",
   "suggestions.js",
   "export.js",
+  "debug.js",
   "manifest.json",
   "assets/Arison.webp",
   "assets/gilaris-robot.webp"
