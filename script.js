@@ -181,7 +181,7 @@
 
   function saveState() {
     // Ny conversation misy hafatra ihany no tahirizina
-    const toSave = sessions.filter(hasMessages);
+    const toSave = sessions.filter(s => hasMessages(s) && !s.incognito);
 
     // Tsy manova ny hafatra ao amin'ny efijery: ny kopia hotahirizina ihany no fehezina
     const build = (keep) => {
@@ -459,6 +459,16 @@
   // 09. FORMATAGE DU TEXTE
   // ==========================================
 
+  // Fanehoana manokana ny ohabolana « ... »
+  (function () {
+    if (document.getElementById("ohabolana-style")) return;
+    const st = document.createElement("style");
+    st.id = "ohabolana-style";
+    st.textContent =
+      ".ai-q.ai-ohabolana{color:#f5b942!important;font-style:italic;font-weight:600;}";
+    document.head.appendChild(st);
+  })();
+  
   // Couleur stable pour un même mot (6 couleurs façon éditeur de code)
   function colorClass(text) {
     let hash = 0;
@@ -525,8 +535,8 @@
       const quote = (match, inner) =>
         `<span class="ai-q ${colorClass(inner)}">${match}</span>`;
 
-      s = s.replace(/«[^»\n]{1,80}»/g, match =>
-        quote(match, match.slice(1, -1).trim())
+       s = s.replace(/«[^»\n]{1,240}»/g, match =>
+        `<span class="ai-q ai-ohabolana">${match}</span>`
       );
 
       s = s.replace(/“[^”\n]{1,80}”/g, match =>
@@ -1839,12 +1849,328 @@ if (message.role === "assistant") {
       parts.push(prefs.extra.trim().replace(/[.\s]+$/, ""));
     }
 
+   // Mémoire, projet... (avy amin'ny claude-features.js)
+    const more = window.GILARIS_FEATURES && window.GILARIS_FEATURES.instruction
+      ? window.GILARIS_FEATURES.instruction()
+      : "";
+
+    if (more) parts.push(more.replace(/[.\s]+$/, ""));
+
     return parts.length
       ? "\n\n(Consigne : " + parts.join(". ") + ".)"
       : "";
   }
 
+    // ==========================================
+  // 14B. STREAMING (SSE) — valiny miseho miandalana toa an'i Claude
+  // ==========================================
+
+  const AI_STREAM_URL = AI_BACKEND_URL.replace(/\/api\/chat$/, "/api/chat-stream");
+
+  const LIVE_STATUS = {
+    search: "Recherche sur le web…",
+    image: "Création de l'image…"
+  };
+
+  // Mamaky ny fandefasana SSE (event: ... / data: ...)
+  async function readSSE(response, onEvent) {
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+
+      let at;
+
+      while ((at = buffer.indexOf("\n\n")) >= 0) {
+        const block = buffer.slice(0, at);
+        buffer = buffer.slice(at + 2);
+
+        let event = "message";
+        let data = "";
+
+        block.split("\n").forEach(line => {
+          if (line.startsWith("event:")) event = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        });
+
+        if (!data) continue;
+
+        try {
+          onEvent(event, JSON.parse(data));
+        } catch (e) {
+          if (e instanceof SyntaxError) continue;
+          throw e;
+        }
+      }
+    }
+  }
+
+  // Andalana vaovao miseho mivantana rehefa mandeha ny valiny
+  function createLiveReply() {
+    if (!el.messages) return null;
+
+    const row = document.createElement("article");
+    row.className = "message-row assistant is-streaming";
+
+    const body = document.createElement("div");
+    body.className = "message-content";
+
+    const status = document.createElement("div");
+    status.className = "live-status";
+    status.hidden = true;
+
+    const think = document.createElement("details");
+    think.className = "thinking-block";
+    think.hidden = true;
+    think.innerHTML =
+      "<summary>Réflexion…</summary><div class=\"thinking-text\"></div>";
+
+    const answer = document.createElement("div");
+    answer.className = "live-answer";
+
+    body.append(status, think, answer);
+    row.append(body);
+    el.messages.append(row);
+
+    const caret = document.createElement("span");
+    caret.className = "type-caret";
+
+    const blockTags = ["P", "UL", "OL", "LI", "BLOCKQUOTE", "H1", "H2", "H3", "H4", "DIV"];
+
+    let text = "";
+    let thought = "";
+    let queued = false;
+
+    const view = () => {
+      const box = el.chatScroll;
+
+      if (box && box.scrollHeight > box.clientHeight + 2) {
+        return {
+          gap: box.scrollHeight - box.scrollTop - box.clientHeight,
+          go: () => { box.scrollTop = box.scrollHeight; }
+        };
+      }
+
+      const doc = document.documentElement;
+
+      return {
+        gap: doc.scrollHeight - window.scrollY - window.innerHeight,
+        go: () => window.scrollTo(0, doc.scrollHeight)
+      };
+    };
+
+    const paint = () => {
+      queued = false;
+
+      const v = view();
+      const follow = v.gap < 260;
+
+      answer.innerHTML = renderContent(stabilizePartial(text), { markdown: true });
+
+      let host = answer;
+
+      while (
+        host.lastElementChild &&
+        blockTags.includes(host.lastElementChild.tagName) &&
+        !host.lastElementChild.classList.contains("code-block")
+      ) {
+        host = host.lastElementChild;
+      }
+
+      host.append(caret);
+
+      if (follow) view().go();
+    };
+
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      setTimeout(() => requestAnimationFrame(paint), 40);
+    };
+
+    return {
+      addText(chunk) {
+        text += chunk;
+        status.hidden = true;
+        schedule();
+      },
+
+      addThink(chunk) {
+        thought += chunk;
+        think.hidden = false;
+        think.querySelector(".thinking-text").textContent = thought;
+      },
+
+      setStatus(name) {
+        const label = LIVE_STATUS[name];
+        if (!label) return;
+
+        status.textContent = label;
+        status.hidden = false;
+      },
+
+      remove() {
+        row.remove();
+      }
+    };
+  }
+
   async function requestGilarisAI(prompt, imageData = null, history = []) {
+    const features = window.GILARIS_FEATURES || {};
+
+    if (features.stream === false) {
+      return requestGilarisAILegacy(prompt, imageData, history);
+    }
+
+    if (aiRequestController) {
+      aiRequestController.abort();
+    }
+
+    const controller = new AbortController();
+    aiRequestController = controller;
+
+    let idleTimer = null;
+
+    const arm = () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+    };
+
+    arm();
+
+    let live = null;
+    let full = "";
+    let thinking = "";
+    let meta = {};
+    let streamError = null;
+
+    const toLegacy = () => {
+      clearTimeout(idleTimer);
+
+      if (aiRequestController === controller) aiRequestController = null;
+
+      return requestGilarisAILegacy(prompt, imageData, history);
+    };
+
+    try {
+      const response = await fetch(AI_STREAM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+
+        body: JSON.stringify({
+          message: String(prompt || "").trim() + replyInstruction(),
+          image: imageData,
+          webSearch: typeof features.webSearch === "boolean" ? features.webSearch : undefined,
+
+          history: history
+            .filter(item =>
+              item &&
+              ["user", "assistant"].includes(item.role) &&
+              typeof item.content === "string"
+            )
+            .slice(-12)
+            .map(item => ({
+              role: item.role,
+              content: item.content.slice(0, 12000)
+            }))
+        }),
+
+        signal: controller.signal
+      });
+
+      // Worker taloha tsy mbola manana /api/chat-stream : averina ny fomba taloha
+      if (response.status === 404 || response.status === 405 || !response.body) {
+        return await toLegacy();
+      }
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+
+        throw new Error(data.error || `Erreur serveur HTTP ${response.status}`);
+      }
+
+      live = createLiveReply();
+
+      await readSSE(response, (event, data) => {
+        arm();
+
+        if (event === "status") {
+          if (live) live.setStatus(data.name);
+
+        } else if (event === "meta") {
+          meta = data || {};
+
+        } else if (event === "think") {
+          thinking += data.text || "";
+          if (live) live.addThink(data.text || "");
+
+        } else if (event === "delta") {
+          if (!full && el.typing) el.typing.classList.add("hidden");
+
+          full += data.text || "";
+          if (live) live.addText(data.text || "");
+
+        } else if (event === "error") {
+          streamError = data;
+        }
+      });
+
+      if (streamError) {
+        throw new Error(streamError.error || "Le flux de réponse a été interrompu.");
+      }
+
+      if (!full.trim()) {
+        throw new Error("Le serveur n'a renvoyé aucune réponse valide.");
+      }
+
+      return {
+        streamed: true,
+        reply: full.trim(),
+        images: Array.isArray(meta.images) ? meta.images.slice(0, 4) : [],
+        generatedImage: typeof meta.generatedImage === "string" ? meta.generatedImage : null,
+        sources: Array.isArray(meta.sources) ? meta.sources.slice(0, 6) : [],
+        thinking: thinking.slice(0, 6000)
+      };
+
+    } catch (error) {
+      // Tahirizina ny ampahany efa tonga (Arrêter na tapaka afovoany)
+      if (full.trim()) {
+        addMessage("assistant", stabilizePartial(full), {
+          sources: Array.isArray(meta.sources) ? meta.sources.slice(0, 6) : []
+        });
+      }
+
+      if (error.name === "AbortError") {
+        throw new Error(
+          "La demande a été interrompue ou le délai de réponse a dépassé 90 secondes."
+        );
+      }
+
+      if (error instanceof TypeError) {
+        throw new Error(
+          "Impossible de joindre le backend. Vérifiez que le serveur est démarré et accessible."
+        );
+      }
+
+      throw error;
+
+    } finally {
+      clearTimeout(idleTimer);
+
+      if (live) live.remove();
+
+      if (aiRequestController === controller) {
+        aiRequestController = null;
+      }
+    }
+  }
+
+  async function requestGilarisAILegacy(prompt, imageData = null, history = []) {
     if (aiRequestController) {
       aiRequestController.abort();
     }
@@ -2169,8 +2495,16 @@ if (message.role === "assistant") {
 
     const extras = {
       images: result.images,
-      generatedImage: result.generatedImage
+      generatedImage: result.generatedImage,
+      sources: result.sources,
+      thinking: result.thinking
     };
+
+    // Efa nipoitra miandalana : tsy ilaina intsony ny typewriter
+    if (result.streamed) {
+      addMessage("assistant", full, extras);
+      return;
+    }
 
     const reduce = !!(
       window.matchMedia &&
@@ -2354,7 +2688,7 @@ if (message.role === "assistant") {
 
     try {
       const result = await requestGilarisAI(
-        prompt,
+        prompt + (message.attachText || ""),
         message.imageData || null,
         history
       );
@@ -2415,7 +2749,7 @@ if (message.role === "assistant") {
         !m.isError
       )
       .slice(-12)
-      .map(m => ({ role: m.role, content: m.content }));
+      .map(m => ({ role: m.role, content: m.content + (m.attachText || "") }));
 
     // Fafana ny valiny taloha
     session.messages = session.messages.slice(0, index + 1);
@@ -2433,6 +2767,9 @@ if (message.role === "assistant") {
   window.GILARIS_API = {
     regenerateLast,
     isBusy: () => isGenerating,
+    save: () => saveState(),
+    newChat: () => createNewChat(),
+    stop: () => stopGeneration(false),
     getSessions: () => sessions,
     getActiveSession,
     clearHistory,
@@ -2499,13 +2836,21 @@ if (message.role === "assistant") {
       .slice(-12)
       .map(message => ({
         role: message.role,
-        content: message.content
+        content: message.content + (message.attachText || "")
       }));
+
+    // Soratry ny fichier nampiarahina (avy amin'ny claude-features.js)
+    const attachText = window.GILARIS_FEATURES && window.GILARIS_FEATURES.takeAttachment
+      ? window.GILARIS_FEATURES.takeAttachment()
+      : "";
+
+    const userExtras = imageData ? { imageData } : {};
+    if (attachText) userExtras.attachText = attachText;
 
     addMessage(
       "user",
       prompt,
-      imageData ? { imageData } : {}
+      userExtras
     );
 
     pendingImage = null;
@@ -2529,7 +2874,7 @@ if (message.role === "assistant") {
 
     try {
 const result = await requestGilarisAI(
-  prompt,
+  prompt + attachText,
   imageData,
   history
 );

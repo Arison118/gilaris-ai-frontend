@@ -203,7 +203,7 @@
         "padding:6px 12px;border-radius:8px;border:1px solid #2a2f37;" +
         "background:rgba(21,24,29,.85);color:#9aa0a6;font-size:12px;cursor:pointer;";
       logoutButton.addEventListener("click", logout);
-      document.body.appendChild(logoutButton);
+      document.documentElement.appendChild(logoutButton);
     }
 
     logoutButton.style.display = "block";
@@ -223,6 +223,7 @@
   }
 
   window.gilarisLogout = logout;
+  window.gilarisGetToken = getValidToken;
 
   // ----------------------------------------------------------
   // fetch: manampy token ho azy amin'ny fangatahana mankany amin'ny worker
